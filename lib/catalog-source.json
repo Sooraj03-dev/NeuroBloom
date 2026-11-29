@@ -1,0 +1,108 @@
+{
+  "phases": [
+    {"id":"python","title":"Python for Data Science","short":"Python","color":"rose","description":"Start with the libraries you’ll use on real datasets."},
+    {"id":"math","title":"Mathematics for Machine Learning","short":"Mathematics","color":"lavender","description":"Build intuition for the mathematics behind the models.","specialization_url":"https://www.coursera.org/specializations/mathematics-for-machine-learning-and-data-science"},
+    {"id":"ml","title":"Machine Learning Specialization","short":"Machine Learning","color":"sage","description":"Build, evaluate, and improve your first ML models.","specialization_url":"https://www.coursera.org/specializations/machine-learning-introduction"},
+    {"id":"deep","title":"Deep Learning Specialization","short":"Deep Learning","color":"peach","description":"Train neural networks for images and sequences.","specialization_url":"https://www.coursera.org/specializations/deep-learning"},
+    {"id":"genai","title":"Generative AI and LLMs","short":"Generative AI","color":"rose","description":"Explore the language model lifecycle, from training to deployment."},
+    {"id":"nlp","title":"Natural Language Processing","short":"NLP","color":"lavender","description":"Specialise in language models and build your capstone.","specialization_url":"https://www.coursera.org/specializations/natural-language-processing"}
+  ],
+  "months":[
+    {"title":"Python & math","focus":"Python libraries, linear algebra, calculus"},
+    {"title":"Statistics & ML","focus":"Probability, statistics, supervised learning"},
+    {"title":"Applied ML","focus":"Advanced algorithms, unsupervised learning, applied projects"},
+    {"title":"Neural networks","focus":"Neural networks, tuning and optimisation"},
+    {"title":"Computer vision","focus":"ML strategy, CNNs, image projects"},
+    {"title":"Generative AI","focus":"Sequence models, transformers and LLMs"},
+    {"title":"NLP foundations","focus":"Classification, vector spaces and probabilistic models"},
+    {"title":"NLP & portfolio","focus":"Attention, capstone, GitHub and internship review"}
+  ],
+  "courses":[
+    ["python-data","python",1,"Python for Data Science, AI & Development","IBM","Joseph Santarcangelo","python-for-applied-data-science-ai","Work in Jupyter with real datasets and the Python libraries you’ll need for AI. The checklist starts with libraries and assumes you already know Python syntax.",[
+      ["Data analysis with NumPy & Pandas","Jupyter Notebook|NumPy arrays and broadcasting|Pandas and DataFrames","Summarise a dataset with vectorised operations and grouped aggregates.","When does NumPy broadcasting avoid a copy of your data?"],
+      ["Data cleaning & visualisation","Data cleaning|Missing values and preprocessing|Matplotlib|Seaborn","Clean a public dataset and explain three patterns using visualisations.","How would you distinguish a missing value problem from a sampling problem?"],
+      ["Machine learning preparation","Exploratory data analysis|Scikit-learn fundamentals|Preprocessing pipelines","Publish an EDA notebook with a reproducible preprocessing pipeline.","Why should you fit a preprocessing pipeline on training data only?"]
+    ]],
+    ["linear-algebra","math",1,"Linear Algebra for Machine Learning and Data Science","DeepLearning.AI","Luis Serrano","machine-learning-linear-algebra","Connect vectors and matrix operations to dimensionality reduction.",[
+      ["Vectors & linear systems","Vectors|Matrices|Matrix multiplication|Linear transformations","Solve a small system by hand and verify it with NumPy.","How does a matrix describe what happens to the basis vectors?"],
+      ["Eigenvectors & PCA","Eigenvalues|Eigenvectors|Principal component analysis","Implement PCA with NumPy and inspect the explained variance.","What does an eigenvector reveal about a linear transformation?"]
+    ]],
+    ["calculus","math",1,"Calculus for Machine Learning and Data Science","DeepLearning.AI","Luis Serrano","machine-learning-calculus","Use derivatives to reason about model training.",[
+      ["Derivatives & the chain rule","Functions|Derivatives|Partial derivatives|Chain rule","Differentiate a composite function and check it numerically.","Which terms are held constant when computing a partial derivative?"],
+      ["Gradients & optimisation","Gradients|Gradient descent|Optimisation","Plot a loss surface and compare two learning rates.","Why can a high learning rate make loss increase?"]
+    ]],
+    ["probability","math",2,"Probability & Statistics for Machine Learning & Data Science","DeepLearning.AI","Luis Serrano","machine-learning-probability-and-statistics","Model uncertainty and draw conclusions from sample data.",[
+      ["Probability & distributions","Probability|Conditional probability|Bayes’ theorem|Probability distributions|Normal distribution|Binomial distribution","Simulate conditional probabilities and compare with a calculation.","What assumptions make the binomial model appropriate?"],
+      ["Inference & estimation","Mean and variance|Statistical inference|Hypothesis testing|Maximum likelihood estimation","Estimate a model parameter and test a hypothesis in Python.","What does a p-value say about the null model?"]
+    ]],
+    ["supervised-ml","ml",2,"Supervised Machine Learning: Regression and Classification","Stanford Online & DeepLearning.AI","Andrew Ng","machine-learning","Build interpretable regression and classification baselines.",[
+      ["Regression & optimisation","Linear regression|Multiple linear regression|Cost functions|Gradient descent|Feature scaling","Build a housing-price baseline and compare scaled vs. unscaled training.","How does the scale of an input affect gradient descent?"],
+      ["Classification & evaluation","Logistic regression|Classification|Model evaluation","Evaluate a binary classifier with precision, recall and a confusion matrix.","When is accuracy a poor choice of evaluation metric?"]
+    ]],
+    ["advanced-ml","ml",3,"Advanced Learning Algorithms","Stanford Online & DeepLearning.AI","Andrew Ng","advanced-learning-algorithms","Train neural networks and tree ensembles, then diagnose what limits performance.",[
+      ["Neural networks","Neural networks|Forward propagation|Backpropagation|TensorFlow fundamentals","Compare a dense network with a simple model on a held-out dataset.","How does backpropagation use the chain rule?"],
+      ["Trees & ensembles","Decision trees|Random forests|Tree ensembles|Boosting","Compare a random forest and boosting on customer churn.","How do bagging and boosting combine individual learners?"]
+    ]],
+    ["unsupervised-ml","ml",3,"Unsupervised Learning, Recommenders, Reinforcement Learning","Stanford Online & DeepLearning.AI","Andrew Ng","unsupervised-learning-recommenders-reinforcement-learning","Find structure in data and learn the foundations of recommendation and control.",[
+      ["Clustering & anomaly detection","K-means clustering|Anomaly detection","Segment customers and examine how the result changes with K.","What limitations of K-means arise when clusters have unusual shapes?"],
+      ["Recommendation & control","Collaborative filtering|Recommender systems|Reinforcement learning","Implement a small recommender and test how it handles unseen items.","How does a reward signal differ from a supervised target?"]
+    ]],
+    ["neural-networks","deep",4,"Neural Networks and Deep Learning","DeepLearning.AI","Andrew Ng","neural-networks-deep-learning","Build a dense network from first principles.",[
+      ["Neural network fundamentals","Artificial neural networks|Forward propagation|Activation functions","Implement forward propagation in NumPy and verify the shapes.","Why does a network composed of linear layers act like a single linear layer?"],
+      ["Training a deep network","Backpropagation|Loss functions|Gradient checking","Check analytical gradients against finite differences.","What symptoms suggest gradients are vanishing?"]
+    ]],
+    ["tuning-neural-networks","deep",4,"Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization","DeepLearning.AI","Andrew Ng","deep-neural-network","Design training experiments and improve generalisation.",[
+      ["Regularisation","Regularisation|Dropout|Batch normalisation","Compare training and validation loss with and without dropout.","Why is dropout ordinarily disabled at inference?"],
+      ["Tuning & optimisation","Optimisation algorithms|Hyperparameter tuning","Compare Adam and SGD with an identical validation split.","How would you isolate the effect of a hyperparameter change?"]
+    ]],
+    ["ml-project-strategy","deep",5,"Structuring Machine Learning Projects","DeepLearning.AI","Andrew Ng","machine-learning-projects","Prioritise model improvements through systematic error analysis.",[
+      ["Metrics & error analysis","Evaluation metrics|Error analysis|Bias and variance","Audit a model’s errors by category and rank improvements.","Why should model selection begin with a clear evaluation metric?"],
+      ["Distribution shifts","Data mismatch|Transfer learning","Write an evaluation plan for a shifted test domain.","How would you tell a data mismatch from overfitting?"]
+    ]],
+    ["cnn","deep",5,"Convolutional Neural Networks","DeepLearning.AI","Andrew Ng","convolutional-neural-networks","Apply convolutional models to image recognition and detection.",[
+      ["Convolution & classification","CNN architecture|Convolution and pooling|Image classification","Train an image classifier and inspect its incorrect predictions.","How do padding and stride affect output width?"],
+      ["Detection & embeddings","Object detection|Face recognition","Compare detection predictions using intersection over union on a public benchmark.","How is object detection evaluated differently from classification?"]
+    ]],
+    ["sequence-models","deep",6,"Sequence Models","DeepLearning.AI","Andrew Ng","nlp-sequence-models","Learn how neural networks represent ordered input and language.",[
+      ["Recurrent networks","RNN|LSTM|GRU","Train a recurrent baseline on a short sequence dataset.","What paths allow information to persist in an LSTM?"],
+      ["Representations & attention","Word embeddings|Attention mechanisms|Transformers","Compare embeddings and inspect an attention map.","How does self-attention let a token use surrounding context?"]
+    ]],
+    ["generative-ai","genai",6,"Generative AI with Large Language Models","DeepLearning.AI & AWS","Chris Fregly, Antje Barth & Shelbee Eigenbrode","generative-ai-with-llms","Follow the LLM lifecycle and build a small chatbot using a model API.",[
+      ["Models & prompts","Generative AI fundamentals|Large language models|Transformer architecture|Pre-training|Prompt engineering","Build a chatbot prototype and log representative outputs.","Why do prompts and decoding choices change generated text?"],
+      ["Adaptation & deployment","Fine-tuning|Model evaluation|LLM optimisation|LLM deployment","Build a small evaluation set and report response quality and latency.","When could retrieval be more suitable than fine-tuning?"]
+    ]],
+    ["nlp-classification","nlp",7,"Natural Language Processing with Classification and Vector Spaces","DeepLearning.AI","Younes Bensouda Mourri, Łukasz Kaiser & Eddy Shyu","classification-vector-spaces-in-nlp","Build interpretable sentiment classifiers and compare text representations.",[
+      ["Text classification","Sentiment analysis|Naive Bayes|Logistic regression","Compare Naive Bayes and logistic regression on the same split.","How does label imbalance affect your baseline?"],
+      ["Vector spaces","Word embeddings|Vector spaces|Similarity measures","Audit nearest terms using cosine similarity.","Why might two words be close in an embedding space?"]
+    ]],
+    ["nlp-probability","nlp",7,"Natural Language Processing with Probabilistic Models","DeepLearning.AI","Younes Bensouda Mourri, Łukasz Kaiser & Eddy Shyu","probabilistic-models-in-nlp","Use probabilistic methods for tagging, language prediction and spelling.",[
+      ["Language models","Language modelling|N-grams|Smoothing","Compare n-gram perplexity across two text domains.","How does smoothing prevent zero-probability sequences?"],
+      ["Tagging & decoding","Hidden Markov Models|Dynamic programming|Part-of-speech tagging","Implement Viterbi decoding on a tiny example.","What state does the Viterbi algorithm retain at each position?"]
+    ]],
+    ["nlp-sequences","nlp",8,"Natural Language Processing with Sequence Models","DeepLearning.AI","Younes Bensouda Mourri, Łukasz Kaiser & Eddy Shyu","sequence-models-in-nlp","Build neural language classifiers and extract entities from text.",[
+      ["Recurrent language models","RNN|LSTM|GRU","Compare recurrent and bag-of-words sentiment baselines.","What information does a recurrent state carry between tokens?"],
+      ["Named entities","Named entity recognition|Sequence tagging","Measure per-entity precision and recall on a public dataset.","How do token and entity-level evaluations differ?"]
+    ]],
+    ["nlp-attention","nlp",8,"Natural Language Processing with Attention Models","DeepLearning.AI","Younes Bensouda Mourri, Łukasz Kaiser & Eddy Shyu","attention-models-in-nlp","Apply transformer models to translation, summarisation, and question answering.",[
+      ["Attention & translation","Attention mechanisms|Transformers|Neural machine translation","Compare translations on short and long inputs.","How does cross-attention use a source sequence?"],
+      ["Question answering & summarisation","Text summarisation|Question answering|Retrieval-augmented generation","Build a grounded Q&A capstone and report an evaluation with failure cases.","How can you test whether an answer follows its retrieved evidence?"]
+    ]]
+  ],
+  "projects":[
+    ["eda","Exploratory Data Analysis","Turn a raw public dataset into a reproducible notebook with three clear findings.","Data cleaning, visualisation","Pandas, Seaborn"],
+    ["house","House Price Prediction","Train a regression baseline and quantify its errors on unseen homes.","Regression, feature engineering","Scikit-learn"],
+    ["student","Student Performance Prediction","Evaluate a performance prediction model and discuss its limitations.","Regression, fairness, validation","Scikit-learn"],
+    ["churn","Customer Churn Prediction","Compare classifiers and choose a threshold based on the cost of errors.","Classification, calibration","Scikit-learn"],
+    ["segmentation","Customer Segmentation","Cluster customer behaviour and describe useful patterns by segment.","Clustering, visualisation","Scikit-learn"],
+    ["digits","Handwritten Digit Recognition","Classify handwritten digits and examine the most frequently confused classes.","CNNs, error analysis","TensorFlow"],
+    ["image","Image Recognition","Fine-tune an image classifier and document your augmentations and metrics.","Transfer learning, CNNs","TensorFlow"],
+    ["object","Object Detection","Evaluate bounding boxes on a small public dataset.","Computer vision, IoU","PyTorch"],
+    ["faces","Face Recognition","Evaluate embeddings and verification thresholds on a consented public benchmark.","Embeddings, metric learning","PyTorch"],
+    ["sentiment","Sentiment Analysis","Compare an interpretable classifier and a language model on the same dataset.","Classification, text preprocessing","Scikit-learn, Transformers"],
+    ["classification","Text Classification System","Build an intent classifier and publish per-class evaluation.","NLP, classification","Scikit-learn"],
+    ["chatbot","NLP Chatbot","Build a chatbot using a language model API and define a reproducible evaluation set.","Prompting, evaluation, APIs","Python SDK"],
+    ["qa","Question Answering System","Build and evaluate a reader that answers questions from supplied passages.","Question answering, evaluation","Transformers"],
+    ["transformer","Transformer-Based Text Application","Package a translation or summarisation model as a small application.","Transformers, inference","Transformers"],
+    ["rag","RAG-Based AI Assistant","Retrieve relevant passages, generate cited answers and evaluate retrieval and grounding.","Embeddings, retrieval, LLM evaluation","Transformers, vector search"]
+  ]
+}
