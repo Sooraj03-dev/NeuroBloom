@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Dialog } from 'radix-ui';
 import { useRouter } from 'next/navigation';
-import { BookOpen, CornerDownLeft, Plus, Search, X } from 'lucide-react';
+import { BookOpen, CornerDownLeft, Plus, Search, X } from 'kubai-icons-react/line';
 import type { Catalog } from '@/lib/catalog';
 import { navGroups, pageLink } from './navigation';
 import { useStudy } from './study-workspace';

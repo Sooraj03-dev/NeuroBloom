@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { BookOpen, ChevronDown, ChevronRight, ExternalLink, Search, Sprout, Check, NotebookPen, CalendarDays, Plus, Trash2, Pencil, Clock3, Award, FolderGit2, BriefcaseBusiness, Settings2, RotateCcw } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronRight, ExternalLink, Search, Sprout, Check, NotebookPen, CalendarDays, Plus, Trash, Pencil, Clock, Award, FolderGit, BriefcaseBusiness, Sliders, RotateCcw } from 'kubai-icons-react/line';
 import type { Catalog, Course, Template } from '@/lib/catalog';
 import { addDays, badges, careerTasks, checklist, courseCounts, dateLabel, hours, learningStats, moduleCounts, percent, weekPlan, weekStart, weeklyTarget, type Snapshot, type Note, type Project, type Revision } from '@/lib/learning';
 import { Avatar, Blossom } from './brand';
@@ -134,10 +134,10 @@ export function Planner(props:PageProps) {
     </section>)}</div>
     <section className="panel">
       <div className="panel-head"><div><h2>Study journal</h2><p>Sessions logged for this week.</p></div></div>
-      {list.length?list.map(s=><div className="record-row" key={s.id}><span className="tile-icon tone-lavender"><Clock3 size={17}/></span>
+      {list.length?list.map(s=><div className="record-row" key={s.id}><span className="tile-icon tone-lavender"><Clock size={17}/></span>
         <div><h3>{s.category} · {s.minutes} min</h3><p>{dateLabel(s.study_date)}{s.course_id?' · '+catalog.courses.find(c=>c.id===s.course_id)?.title:''}</p>{s.note&&<p className="journal-note">{s.note}</p>}</div>
         {preview?<Button variant="ghost" onClick={()=>removePreviewSession(s.id)}>Remove</Button>:<SimpleAction label="Remove" variant="ghost" intent="delete-session" values={{id:s.id}} confirm="Remove this study log?"/>}
-      </div>):<Empty icon={<Clock3/>}>No sessions logged this week.</Empty>}
+      </div>):<Empty icon={<Clock/>}>No sessions logged this week.</Empty>}
     </section>
   </div>;
 }
@@ -208,7 +208,7 @@ export function NotesPage({catalog,snapshot,preview,course}:PageProps & {course?
       <span className="phase-pill">{n.course_id?catalog.courses.find(c=>c.id===n.course_id)?.title:'General'}</span>
       <h2>{n.title}</h2><details><summary>Read note</summary><p className="note-body">{n.body}</p></details>
       <div className="inline-actions"><FormDialog label="Edit" title="Edit note" variant="outline" icon={<Pencil size={15}/>}>{close=>noteForm(close,n)}</FormDialog>
-        <SimpleAction label="Delete" intent="note-delete" values={{id:n.id}} variant="ghost" icon={<Trash2 size={15}/>} confirm="Permanently delete this note?"/></div>
+        <SimpleAction label="Delete" intent="note-delete" values={{id:n.id}} variant="ghost" icon={<Trash size={15}/>} confirm="Permanently delete this note?"/></div>
     </article>)}</div>:
     <div className={course?'':'panel'}><Empty icon={<NotebookPen/>}>Saved notes will appear here.</Empty></div>}
   </section>;
@@ -262,7 +262,7 @@ export function ProjectsPage({catalog,snapshot,preview}:PageProps) {
     {!!suggested.length&&<section className="section-stack">
       <div className="panel-head"><div><h2>Project ideas</h2><p>Start with a brief and make it your own.</p></div></div>
       <div className="three-grid">{suggested.map(t=><article className="panel project-card" key={t.id}>
-        <span className="tile-icon tone-lavender"><FolderGit2 size={19}/></span><h2>{t.title}</h2><p>{t.description}</p><small>{t.libraries}</small>
+        <span className="tile-icon tone-lavender"><FolderGit size={19}/></span><h2>{t.title}</h2><p>{t.description}</p><small>{t.libraries}</small>
         <FormDialog label="Start project" title={t.title} variant="outline" preview={preview}>{close=><ProjectFields template={t} close={close}/>}</FormDialog>
       </article>)}</div>
     </section>}
@@ -292,7 +292,7 @@ export function SettingsPage({snapshot,preview,profileOnly=false}:PageProps &{pr
   return <div className="section-stack">
     <PageHeading title={profileOnly?'My Profile':'Settings'} description="Personalise your learning profile and study targets."/>
     <section className="panel settings-panel">
-      <div className="panel-head"><div className="settings-avatar"><Avatar name={p.display_name} url={p.avatar_url} size="large"/><div><h2>{p.display_name}</h2><p>{p.specialization}</p></div></div><Settings2 size={20}/></div>
+      <div className="panel-head"><div className="settings-avatar"><Avatar name={p.display_name} url={p.avatar_url} size="large"/><div><h2>{p.display_name}</h2><p>{p.specialization}</p></div></div><Sliders size={20}/></div>
       {preview?<Button asChild><Link href="/sign-up">Create an account to personalise</Link></Button>:<Form intent="profile" submit="Save profile">
         <div className="form-grid">
           <label>Display name<input name="name" required maxLength={80} defaultValue={p.display_name}/></label>

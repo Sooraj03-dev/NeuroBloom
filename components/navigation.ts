@@ -1,4 +1,4 @@
-import { LayoutDashboard, Map, BookOpen, CalendarDays, RotateCcw, FolderKanban, UsersRound, ChartNoAxesCombined, Award, NotebookPen, Settings, CodeXml, Sigma, GitFork, Network, Sparkles, MessageSquareText } from 'lucide-react';
+import { LayoutDashboard, Map, BookOpen, CalendarDays, RotateCcw, FolderKanban, UsersRound, ChartCombined, Award, NotebookPen, Settings, Code, Sigma, GitFork, Network, Sparkles, MessageSquareText } from 'kubai-icons-react/line';
 
 export const navGroups = [
   {label:'WORKSPACE',items:[
@@ -11,7 +11,7 @@ export const navGroups = [
   ]},
   {label:'GROWTH',items:[
     {slug:'study-together',label:'Study Together',icon:UsersRound},
-    {slug:'analytics',label:'Analytics',icon:ChartNoAxesCombined},
+    {slug:'analytics',label:'Analytics',icon:ChartCombined},
     {slug:'achievements',label:'Achievements',icon:Award},
   ]},
   {label:'PERSONAL',items:[
@@ -19,7 +19,7 @@ export const navGroups = [
     {slug:'settings',label:'Settings',icon:Settings},
   ]},
 ];
-export const phaseIcons = {python:CodeXml,math:Sigma,ml:GitFork,deep:Network,genai:Sparkles,nlp:MessageSquareText};
+export const phaseIcons = {python:Code,math:Sigma,ml:GitFork,deep:Network,genai:Sparkles,nlp:MessageSquareText};
 export function pageLink(slug:string,preview:boolean) {
   if (preview) return '/preview/'+slug;
   return '/'+slug;

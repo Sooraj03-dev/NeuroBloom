@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useOptimistic, useState, useTransition, type ReactNode } from 'react';
 import { Dialog } from 'radix-ui';
 import Link from 'next/link';
-import { Check, RotateCcw, X, LoaderCircle } from 'lucide-react';
+import { Check, RotateCcw, X, LoaderCircle } from 'kubai-icons-react/line';
 import { updateLearning, type Feedback } from '@/lib/actions';
 import { Button } from './ui/primitives';
 import { useStudy } from './study-workspace';

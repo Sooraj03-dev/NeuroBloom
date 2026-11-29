@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { UsersRound, Sprout } from 'lucide-react';
+import { UsersRound, Sprout } from 'kubai-icons-react/line';
 import type { Catalog } from '@/lib/catalog';
 import { growthLabel, growthProgress, hours, streak, weekStart, type Snapshot, type Partner } from '@/lib/learning';
 import { PartnerInvite, Kudos, SamplePartner } from './partner-invite';

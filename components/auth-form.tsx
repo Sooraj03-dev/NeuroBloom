@@ -3,7 +3,7 @@
 import { useActionState } from 'react';
 import { authenticate, updateLearning } from '@/lib/actions';
 import { Button } from '@/components/ui/primitives';
-import { LoaderCircle, UsersRound } from 'lucide-react';
+import { LoaderCircle, UsersRound } from 'kubai-icons-react/line';
 
 export function AuthForm({mode,next}:{mode:string;next:string}) {
   const [state,action,pending]=useActionState(authenticate.bind(null,mode),{});

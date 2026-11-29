@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Dialog, Popover } from 'radix-ui';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Bell, ChevronDown, Flame, Menu, X, LogOut, UserRound, Settings } from 'lucide-react';
+import { Bell, ChevronDown, Flame, Menu, X, LogOut, UserRound, Settings } from 'kubai-icons-react/line';
 import type { Catalog } from '@/lib/catalog';
 import type { Snapshot } from '@/lib/learning';
 import { growthLabel, learningStats } from '@/lib/learning';

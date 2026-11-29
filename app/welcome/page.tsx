@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Blossom } from '@/components/brand';
 import { Button } from '@/components/ui/primitives';
-import { BookOpen, UsersRound, Sprout } from 'lucide-react';
+import { BookOpen, UsersRound, Sprout } from 'kubai-icons-react/line';
 
 export default function Welcome() {
   return <main id="main-content" className="welcome-page">

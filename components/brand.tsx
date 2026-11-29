@@ -1,8 +1,8 @@
 import Image from 'next/image';
-import { Flower2, UserRound } from 'lucide-react';
+import { Flower, UserRound } from 'kubai-icons-react/line';
 
 export function Blossom({size=25}:{size?:number}) {
-  return <Flower2 size={size} strokeWidth={1.7} aria-hidden/>;
+  return <Flower size={size} strokeWidth={1.7} aria-hidden/>;
 }
 
 export function Avatar({name,url,size='normal'}:{name:string;url?:string|null;size?:'small'|'normal'|'large'}) {

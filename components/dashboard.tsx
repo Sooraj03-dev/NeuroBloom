@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import { BookOpen, CalendarDays, Clock3, Flame, GraduationCap, Plus, Sprout, Target, UsersRound, ChevronRight, CodeXml, Flower2, CircleDashed, Check, NotebookPen, X, Timer } from 'lucide-react';
+import { BookOpen, CalendarDays, Clock, Flame, GraduationCap, Plus, Sprout, Target, UsersRound, ChevronRight, Code, Flower, CircleDashed, Check, NotebookPen, X, Timer } from 'kubai-icons-react/line';
 import type { Catalog } from '@/lib/catalog';
 import { addDays, dateLabel, hours, learningStats, percent, weekPlan, weeklyTarget, type Snapshot } from '@/lib/learning';
 import { Avatar, Blossom } from './brand';
@@ -44,7 +44,7 @@ export function Dashboard({catalog,snapshot,preview}:{catalog:Catalog;snapshot:S
   const projects=snapshot.projects.filter(p=>p.status==='Completed').length;
   const cards=[
     {label:'Overall progress',format:'growth' as const,value:stats.growth,meta:stats.done.size+' of '+stats.all+' items · study time included',icon:Target,tone:'rose',to:'roadmap'},
-    {label:'Study this week',format:'hours' as const,value:stats.weekMinutes,meta:weeklyTarget(snapshot.profile)+' weekly target',icon:Clock3,tone:'lavender',to:'analytics'},
+    {label:'Study this week',format:'hours' as const,value:stats.weekMinutes,meta:weeklyTarget(snapshot.profile)+' weekly target',icon:Clock,tone:'lavender',to:'analytics'},
     {label:'Courses completed',format:'integer' as const,value:stats.completed,meta:'of '+catalog.courses.length+' courses on your roadmap',icon:GraduationCap,tone:'sage',to:'courses'},
     {label:'Learning streak',format:'integer' as const,value:stats.dayStreak,meta:stats.dayStreak===1?'day of consistent study':'days of consistent study',icon:Flame,tone:'peach',to:'planner'},
   ];
@@ -98,7 +98,7 @@ export function Dashboard({catalog,snapshot,preview}:{catalog:Catalog;snapshot:S
         <div className="panel-head"><div><h2>Continue learning</h2><p>Pick up where you left off.</p></div><Link className="text-link" href={pageLink('courses',preview)}>All courses <ChevronRight size={15}/></Link></div>
         {current?<div className="current-course">
           <div className="course-overview">
-            <span className="course-emblem"><CodeXml size={26}/></span>
+            <span className="course-emblem"><Code size={26}/></span>
             <div className="course-overview-info"><span className="phase-pill">Phase {phase?.position} · {phase?.short}</span>
               <h3><Link href={pageLink('courses/'+current.id,preview)}>{current.title}</Link></h3>
               <p>{current.provider} <span>·</span> Coursera</p>
@@ -117,7 +117,7 @@ export function Dashboard({catalog,snapshot,preview}:{catalog:Catalog;snapshot:S
         <div className="together-body">
           <div className="duo-avatar"><Avatar name={snapshot.profile.display_name} url={snapshot.profile.avatar_url} size="large"/>
             {partner?<Avatar name={partner.name} url={partner.avatar} size="large"/>:<span className="avatar avatar-large avatar-empty"><Plus size={20}/></span>}
-            <span className="duo-blossom"><Flower2 size={16}/></span>
+            <span className="duo-blossom"><Flower size={16}/></span>
           </div>
           <h3>{partner?'Growing Together 🌸':'Room for one more'}</h3>
           <p>{partner?partner.name+' · '+hours(partner.study_days.filter(d=>d.study_date>=stats.week&&d.study_date<=stats.today).reduce((sum,d)=>sum+d.minutes,0))+' this week':

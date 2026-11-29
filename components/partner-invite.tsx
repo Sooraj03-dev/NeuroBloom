@@ -3,7 +3,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { Dialog } from 'radix-ui';
-import { Check, Copy, Flower2, Link2, Plus, X } from 'lucide-react';
+import { Check, Copy, Flower, Link2, Plus, X } from 'kubai-icons-react/line';
 import { updateLearning } from '@/lib/actions';
 import { Avatar } from './brand';
 import { Button } from './ui/primitives';
@@ -29,7 +29,7 @@ export function Kudos({recipient,viewer='guest'}:{recipient?:string;viewer?:stri
     finally { setPending(false); }
   }
   return <div><button className={'kudos-action '+(sent?'sent':'')} disabled={sent||pending} onClick={()=>void send()}>
-    <Flower2 size={16}/>{sent?'Blossom sent':pending?'Sending…':'Send kudos'}</button>
+    <Flower size={16}/>{sent?'Blossom sent':pending?'Sending…':'Send kudos'}</button>
     {error&&<p className="form-error" role="alert">{error}</p>}</div>;
 }
 
@@ -65,7 +65,7 @@ export function PartnerInvite({preview,label='Invite a study partner',trigger}:{
   }}>
     <Dialog.Trigger asChild>{trigger??<Button variant="soft"><Plus size={16}/>{label}</Button>}</Dialog.Trigger>
     <Dialog.Portal><Dialog.Overlay className="overlay"/><Dialog.Content className="dialog invite-dialog">
-      <div className="dialog-heading-icon"><Flower2 size={21}/></div>
+      <div className="dialog-heading-icon"><Flower size={21}/></div>
       <Dialog.Title>Invite a study partner</Dialog.Title>
       <Dialog.Description>{preview?'Share this sample workspace, or create an account to invite a friend to your own.':'Create a single-use link for your friend. Each new link replaces the previous one and expires after 72 hours.'}</Dialog.Description>
       <Dialog.Close className="icon-button dialog-close" aria-label="Close invitation"><X size={18}/></Dialog.Close>

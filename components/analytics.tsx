@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Clock3, BookOpen, Sprout, RotateCcw } from 'lucide-react';
+import { Clock, BookOpen, Sprout, RotateCcw } from 'kubai-icons-react/line';
 import type { Catalog } from '@/lib/catalog';
 import { addDays, dateLabel, hours, learningStats, percent, weekStart, type Snapshot } from '@/lib/learning';
 import { PageHeading, usePartner } from './partner';
@@ -55,7 +55,7 @@ export function Analytics({catalog,snapshot,preview}:{catalog:Catalog;snapshot:S
   });
   const outputs=[{label:'Topics',number:topicNow},{label:'Courses',number:completions.length},{label:'Revisions',number:revisions.length},{label:'Projects',number:completedProjects.length}];
   const cards=[
-    {label:'Study time',value:hours(daily.reduce((s,d)=>s+d.minutes,0)),icon:Clock3,tone:'rose'},
+    {label:'Study time',value:hours(daily.reduce((s,d)=>s+d.minutes,0)),icon:Clock,tone:'rose'},
     {label:'Topics completed',value:topicNow,icon:BookOpen,tone:'lavender'},
     {label:'Revisions complete',value:revisions.length,icon:RotateCcw,tone:'sage'},
     {label:'Projects completed',value:completedProjects.length,icon:Sprout,tone:'peach'}

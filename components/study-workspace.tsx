@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import { Flower2, Plus } from 'lucide-react';
+import { Flower, Plus } from 'kubai-icons-react/line';
 import type { Catalog } from '@/lib/catalog';
 import { updateLearning } from '@/lib/actions';
 import type { Session, Snapshot } from '@/lib/learning';
@@ -80,7 +80,7 @@ export function StudyWorkspace({catalog,snapshot,preview,children}:{catalog:Cata
     {children}
     {options&&<StudyDialog options={options} catalog={catalog} snapshot={current} preview={preview} save={save}
       close={()=>setOptions(null)} restoreFocus={()=>{if(trigger.current?.isConnected)trigger.current.focus();}}/>}
-    <div className="session-status" role="status" aria-live="polite">{notice&&<span key={celebration}><Flower2 size={17}/>{notice}</span>}</div>
+    <div className="session-status" role="status" aria-live="polite">{notice&&<span key={celebration}><Flower size={17}/>{notice}</span>}</div>
   </StudyContext.Provider>;
 }
 

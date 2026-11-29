@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Dialog, Tabs } from 'radix-ui';
-import { BookOpen, Check, Clock3, Flower2, Pause, Play, RotateCcw, Timer, Volume2, VolumeX, X } from 'lucide-react';
+import { BookOpen, Check, Clock, Flower, Pause, Play, RotateCcw, Timer, Volume2, VolumeX, X } from 'kubai-icons-react/line';
 import type { Catalog } from '@/lib/catalog';
 import { dateKey, learningStats, type Session, type Snapshot } from '@/lib/learning';
 import { useBrowserState } from './browser-state';
@@ -117,7 +117,7 @@ export function StudyDialog({options,catalog,snapshot,preview,close,restoreFocus
       <Tabs.Root value={tab} onValueChange={v=>{setTab(v as typeof tab);setError('');}}>
         <Tabs.List className="study-tabs" aria-label="Study time entry">
           <Tabs.Trigger value="focus"><Timer size={16}/>Focus timer</Tabs.Trigger>
-          <Tabs.Trigger value="manual"><Clock3 size={16}/>Log manual time</Tabs.Trigger>
+          <Tabs.Trigger value="manual"><Clock size={16}/>Log manual time</Tabs.Trigger>
         </Tabs.List>
         <Tabs.Content value="focus" className="focus-content">
           <div className="timer-face">
@@ -128,7 +128,7 @@ export function StudyDialog({options,catalog,snapshot,preview,close,restoreFocus
             </div>
             {preset==='custom'&&!timer&&<label className="custom-minutes">Minutes<input type="number" min={1} max={720} value={custom} onChange={e=>setCustom(e.target.value)}/></label>}
             <div className="timer-clock" role="timer" aria-label="Time remaining">{String(Math.floor(seconds/60)).padStart(2,'0')}<span>:</span>{String(seconds%60).padStart(2,'0')}</div>
-            <span className="timer-caption"><Flower2 size={15}/>{!timer?'Ready to focus':remaining===0?'Session complete':running?'Focusing':'Paused'}</span>
+            <span className="timer-caption"><Flower size={15}/>{!timer?'Ready to focus':remaining===0?'Session complete':running?'Focusing':'Paused'}</span>
             <div className="timer-controls">
               {remaining>0&&<Button disabled={!validMinutes||pending} onClick={toggleTimer}>{running?<Pause size={16}/>:<Play size={16}/>}
                 {running?'Pause':timer?'Resume':'Start focus'}</Button>}
