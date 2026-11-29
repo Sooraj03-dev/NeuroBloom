@@ -1,47 +1,112 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
-import { Color, DoubleSide, InstancedMesh, Object3D } from 'three';
-import { petalGeometry, seededRandom } from './garden-model';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { useGLTF } from '@react-three/drei';
+import { Color, InstancedMesh, MathUtils, Object3D } from 'three';
+import { ATMOSPHERE_PALETTES, GLB_BLOSSOM_PATH, seededRandom, type GardenAtmosphere } from './garden-model';
+import { extractCherryBlossomParts } from './glb-assets';
 
-export default function FallingPetals({burstAt,still,expanded}:{burstAt:number;still:boolean;expanded:boolean}) {
-  const mesh=useRef<InstancedMesh>(null);
-  const geometry=useMemo(petalGeometry,[]);
-  const pose=useMemo(()=>new Object3D(),[]);
-  const size=useThree(s=>s.size);
-  const particles=useMemo(()=>{
-    const random=seededRandom(7923);
-    return Array.from({length:46},()=>({x:(random()-.5)*4.5,y:1.85+random()*1.38,z:(random()-.4)*2.5,
-      speed:(random()-.35)*2.5,spin:random()*5+1,phase:random()*6.28,delay:random()*.45,size:.55+random()*.62,
-      color:new Color().setHSL(.94+random()*.035,.56,.72+random()*.18)}));
-  },[]);
-  useEffect(()=>()=>geometry.dispose(),[geometry]);
-  useEffect(()=>{
-    if(!mesh.current)return;
-    particles.forEach((p,i)=>mesh.current!.setColorAt(i,p.color));
-    if(mesh.current.instanceColor)mesh.current.instanceColor.needsUpdate=true;
-  },[particles]);
-  useFrame(()=>{
-    if(!mesh.current)return;
-    const t=(performance.now()-burstAt)/1000;
-    mesh.current.visible=!still&&burstAt>0&&t>=0&&t<3;
-    if(!mesh.current.visible)return;
-    particles.forEach((p,i)=>{
-      const age=Math.max(0,t-p.delay);
-      // Integrated drag limits sideways travel and terminal descent.
-      const drag=1-Math.exp(-age*1.1);
-      const width=Math.max(5.8/.48,4.12*size.width/Math.max(size.height,1));
-      const x=expanded?p.x:(p.x/4.5-.245)*width;
-      pose.position.set(x+p.speed*drag+.15*Math.sin(p.phase+age*2),p.y+.45*drag-1.6*(age-drag/1.1),p.z+.24*Math.sin(p.phase+age*2.4));
-      pose.rotation.set(p.phase+age*p.spin,age*2+p.phase,age*p.spin*.67);
-      pose.scale.setScalar(p.size*Math.min(age*8,1,(3-t)*2.8));
+const MAX_PETALS = 76;
+
+export default function FallingPetals({
+  burstAt,
+  still,
+  breeze = 'calm',
+  atmosphere = 'morning',
+}: {
+  burstAt: number;
+  still: boolean;
+  expanded?: boolean;
+  breeze?: string;
+  atmosphere?: GardenAtmosphere;
+}) {
+  const { scene: blossomScene } = useGLTF(GLB_BLOSSOM_PATH, false, false);
+  const parts = useMemo(() => extractCherryBlossomParts(blossomScene), [blossomScene]);
+  const material = useMemo(() => parts.createFixedMaterial(), [parts]);
+  const mesh = useRef<InstancedMesh>(null);
+  const pose = useMemo(() => new Object3D(), []);
+
+  const palette = ATMOSPHERE_PALETTES[atmosphere] ?? ATMOSPHERE_PALETTES.morning;
+
+  useLayoutEffect(() => {
+    material.color.set(palette.petalTint);
+    material.emissive.set(palette.petalEmissive);
+    material.emissiveIntensity = palette.petalEmissiveIntensity;
+    material.needsUpdate = true;
+  }, [material, palette]);
+
+  const particles = useMemo(() => {
+    const random = seededRandom(7923);
+    const tintVariations = ['#ffffff', '#fff0f5', '#ffdce8', '#f9cbe0'];
+    return Array.from({ length: MAX_PETALS }, () => ({
+      x: (random() - 0.5) * 2.85,
+      y: 1.55 + random() * 1.15,
+      z: (random() - 0.5) * 1.95,
+      driftX: 0.25 + random() * 0.55,
+      fallSpeed: 0.22 + random() * 0.16,
+      spinX: (random() - 0.5) * 2.8,
+      spinY: (random() - 0.5) * 2.4,
+      spinZ: (random() - 0.5) * 2.2,
+      phase: random() * Math.PI * 2,
+      offset: random(),
+      size: 0.046 + random() * 0.036,
+      color: new Color(tintVariations[Math.floor(random() * tintVariations.length)]),
+    }));
+  }, []);
+
+  useEffect(() => {
+    if (!mesh.current) return;
+    particles.forEach((p, i) => mesh.current!.setColorAt(i, p.color));
+    if (mesh.current.instanceColor) mesh.current.instanceColor.needsUpdate = true;
+  }, [particles]);
+
+  useFrame(({ clock }) => {
+    if (!mesh.current) return;
+    mesh.current.visible = !still;
+    if (still) return;
+
+    const elapsed = clock.elapsedTime;
+    const burstElapsed = burstAt > 0 ? (performance.now() - burstAt) / 1000 : 99;
+    const burstActive = burstAt > 0 && burstElapsed >= 0 && burstElapsed < 6.5;
+
+    const activeBase = breeze === 'storm' ? 68 : breeze === 'breezy' ? 34 : 18;
+    const activeCount = burstActive ? MAX_PETALS : activeBase;
+    const windSpeed = breeze === 'storm' ? 2.1 : breeze === 'breezy' ? 1.15 : 0.45;
+    const cycleRate = breeze === 'storm' ? 0.22 : breeze === 'breezy' ? 0.14 : 0.085;
+
+    for (let i = 0; i < activeCount; i++) {
+      const p = particles[i];
+      const u = (elapsed * cycleRate * (0.85 + p.fallSpeed) + p.offset) % 1;
+      const travelY = u * (p.y + 0.02);
+      const y = p.y - travelY;
+
+      const swayX = Math.sin(u * 9.0 + p.phase) * 0.22 + u * p.driftX * windSpeed * 1.45;
+      const swayZ = Math.cos(u * 7.5 + p.phase * 1.3) * 0.18 + u * 0.28 * windSpeed;
+
+      pose.position.set(p.x + swayX, Math.max(-0.02, y), p.z + swayZ);
+      pose.rotation.set(
+        p.phase + elapsed * p.spinX,
+        p.phase * 0.7 + elapsed * p.spinY,
+        p.phase * 1.3 + elapsed * p.spinZ
+      );
+
+      const fadeIn = MathUtils.smoothstep(u, 0, 0.08);
+      const fadeOut = 1 - MathUtils.smoothstep(u, 0.82, 1.0);
+      pose.scale.setScalar(p.size * fadeIn * fadeOut);
       pose.updateMatrix();
-      mesh.current!.setMatrixAt(i,pose.matrix);
-    });
-    mesh.current.instanceMatrix.needsUpdate=true;
+      mesh.current.setMatrixAt(i, pose.matrix);
+    }
+    mesh.current.count = activeCount;
+    mesh.current.instanceMatrix.needsUpdate = true;
   });
-  return <instancedMesh ref={mesh} args={[geometry,undefined,particles.length]} frustumCulled={false} visible={false}>
-    <meshStandardMaterial side={DoubleSide} roughness={.9} emissive="#e28ea7" emissiveIntensity={.12}/>
-  </instancedMesh>;
+
+  return (
+    <instancedMesh
+      ref={mesh}
+      args={[parts.petalGeom, material, MAX_PETALS]}
+      frustumCulled={false}
+      visible={false}
+    />
+  );
 }

@@ -11,7 +11,7 @@ export default function Welcome() {
     <section className="public-hero">
       <div><h1>Learn together.<br/>Grow forever.</h1><p>Build practical AI and machine learning skills with a flexible eight-month roadmap and a friend by your side.</p>
       <div className="inline-actions"><Button asChild><Link href="/sign-up">Create an account</Link></Button>
-        <Button asChild variant="outline"><Link href="/">Explore the dashboard</Link></Button></div></div>
+        <Button asChild variant="outline"><Link href="/preview/dashboard">Explore the dashboard</Link></Button></div></div>
     </section>
     <div className="three-grid welcome-features">
       <section className="panel"><span className="tile-icon tone-rose"><BookOpen size={21}/></span><h2>Follow a clear roadmap</h2><p>17 Coursera courses, from Python libraries and maths to NLP and LLM engineering.</p></section>

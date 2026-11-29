@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import TreeModal from './TreeModal';
 import SakuraIllustration from './SakuraIllustration';
-import type { GardenProps } from './garden-model';
+import type { GardenAtmosphere, GardenBreeze, GardenProps } from './garden-model';
 
 const SakuraCanvas=lazy(()=>import('./SakuraCanvas'));
 
@@ -25,6 +25,8 @@ export default function SakuraGarden(props:GardenProps&{learnerId:string}) {
   const [failed,setFailed]=useState(false);
   const [previewProgress,setPreview]=useState<number|null>(null);
   const [growthBurst,setGrowthBurst]=useState(0);
+  const [atmosphere,setAtmosphere]=useState<GardenAtmosphere>('morning');
+  const [breeze,setBreeze]=useState<GardenBreeze>('calm');
   const router=useRouter();
   const progress=previewProgress??props.overallProgress;
   const lastProgress=useRef<number|null>(null);
@@ -64,11 +66,12 @@ export default function SakuraGarden(props:GardenProps&{learnerId:string}) {
   return <>
     <div className="garden-banner-stage" ref={setBanner}>{!host&&poster}</div>
     <TreeModal open={expanded} setOpen={setExpanded} stageRef={setGarden} courses={props.courses} progress={progress}
-      streak={props.learningStreak} fallback={failed} previewProgress={previewProgress} onPreview={setPreview}/>
+      streak={props.learningStreak} fallback={failed} previewProgress={previewProgress} onPreview={setPreview}
+      atmosphere={atmosphere} onAtmosphere={setAtmosphere} breeze={breeze} onBreeze={setBreeze}/>
     {host&&createPortal(<GardenBoundary fallback={poster} onFailure={()=>setFailed(true)}>
       <Suspense fallback={poster}>
         {!ready&&poster}
-        <SakuraCanvas {...props} expanded={expanded} overallProgress={progress} burstAt={Math.max(props.burstAt,growthBurst)}
+        <SakuraCanvas {...props} expanded={expanded} overallProgress={progress} burstAt={Math.max(props.burstAt,growthBurst)} atmosphere={atmosphere} breeze={breeze}
           onReady={()=>setReady(true)} onOpen={href=>{setExpanded(false);router.push(href);}}/>
       </Suspense>
     </GardenBoundary>,host)}

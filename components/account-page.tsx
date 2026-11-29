@@ -30,7 +30,7 @@ export default async function Account({params,searchParams}:{params:Promise<{mod
           {mode==='login'?<><Link href="/forgot-password">Forgot password?</Link><Link href={'/sign-up?next='+encodeURIComponent(next)}>Create account</Link></>:
             <Link href={'/login?next='+encodeURIComponent(next)}>Back to sign in</Link>}
         </div>
-        <Link className="preview-link" href="/">Explore dashboard preview</Link>
+        <Link className="preview-link" href="/preview/dashboard">Explore dashboard preview</Link>
       </section>
     </div>
     <div className="auth-art" aria-hidden="true"/>

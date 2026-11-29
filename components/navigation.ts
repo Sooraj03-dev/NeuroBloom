@@ -21,6 +21,6 @@ export const navGroups = [
 ];
 export const phaseIcons = {python:CodeXml,math:Sigma,ml:GitFork,deep:Network,genai:Sparkles,nlp:MessageSquareText};
 export function pageLink(slug:string,preview:boolean) {
-  if (preview) return slug==='dashboard'?'/':'/preview/'+slug;
+  if (preview) return '/preview/'+slug;
   return '/'+slug;
 }
