@@ -7,7 +7,7 @@ import { configured, safeNext, siteUrl } from '@/lib/config';
 import { identity, serverClient } from '@/lib/supabase/server';
 import { careerTasks, dateKey, weekPlan, weekStart } from '@/lib/learning';
 
-export type Feedback = { error?:string; success?:string; invite?:string; expires?:string };
+export type Feedback = { error?:string; success?:string; invite?:string; expires?:string; step?:'request'|'verify'; email?:string };
 const text = (form:FormData,key:string,max=2000) => String(form.get(key)??'').trim().slice(0,max);
 const checked = (form:FormData,key:string) => form.get(key)==='on' || form.get(key)==='true';
 const validDay = (value:string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && Date.parse(value) === Date.parse(value+'T00:00:00Z') && new Date(value).toISOString().slice(0,10)===value;
@@ -20,17 +20,35 @@ export async function authenticate(mode:string,_prev:Feedback,form:FormData):Pro
   const password=String(form.get('password')??'');
   const next=safeNext(text(form,'next',150));
   if (mode==='forgot-password') {
-    if (!email.includes('@')) return {error:'Enter a valid email address.'};
-    const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:siteUrl+'/auth/callback?next=/reset-password'});
-    return error?{error:'We could not send the reset email. Check the address and try again.'}:
-      {success:'If an account exists, a password reset link is on its way.'};
+    const intent=text(form,'intent',24);
+    const verifying=intent==='verify-code'||(!intent&&form.has('code'));
+    if (verifying) {
+      if (!email.includes('@')) return {error:'Enter the email address for your account.',step:'verify',email};
+      const token=text(form,'code',32).replace(/\s+/g,'');
+      if (!/^[a-z0-9]{4,12}$/i.test(token)) return {error:'Enter the verification code from your email.',step:'verify',email};
+      const {data,error}=await db.auth.verifyOtp({email,token,type:'email'});
+      if (error||!data.session) return {error:'That code is invalid or has expired. Request a new code and try again.',step:'verify',email};
+      redirect(checked(form,'setPassword')?'/reset-password':next);
+    }
+    if (!email.includes('@')) return {error:'Enter a valid email address.',step:'request',email};
+    const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:siteUrl+'/auth/callback?next='+encodeURIComponent(next)}});
+    if (error) {
+      if (error.code==='otp_disabled'||/signups not allowed/i.test(error.message)) {
+        return {error:'No confirmed account was found for that email address.',step:'request',email};
+      }
+      if (error.status===429||error.code==='over_email_send_rate_limit'||/rate limit|once every|security purposes/i.test(error.message)) {
+        return {error:'Please wait a minute before requesting another code.',step:'request',email};
+      }
+      return {error:error.message||'We could not send a sign-in code. Check the address and try again.',step:'request',email};
+    }
+    return {success:'We sent a sign-in code to '+email+'. Enter the code from your email below.',step:'verify',email};
   }
   if (mode==='reset-password') {
-    if (!await identity()) return {error:'Open the password reset link from your email first.'};
+    if (!await identity()) return {error:'Sign in with a one-time code first to choose a new password.'};
     if (password.length<8||password.length>128||password!==form.get('confirmation')) return {error:'Enter matching passwords of at least 8 characters.'};
     const {error}=await db.auth.updateUser({password});
     if (error) return {error:error.message};
-    redirect('/dashboard');
+    redirect(next==='/reset-password'?'/dashboard':next);
   }
   if (!email.includes('@')||password.length<8||password.length>128) return {error:'Enter a valid email and a password between 8 and 128 characters.'};
   if (mode==='sign-up') {

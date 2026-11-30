@@ -305,6 +305,6 @@ export function SettingsPage({snapshot,preview,profileOnly=false}:PageProps &{pr
         </div>
       </Form>}
     </section>
-    {!preview&&!profileOnly&&<section className="panel settings-panel"><div className="panel-head"><div><h2>Account access</h2><p>Request a password reset link for your account.</p></div></div><Button asChild variant="outline"><Link href="/forgot-password">Reset password</Link></Button></section>}
+    {!preview&&!profileOnly&&<section className="panel settings-panel"><div className="panel-head"><div><h2>Account access</h2><p>Choose a new password while you are signed in.</p></div></div><Button asChild variant="outline"><Link href="/reset-password">Change password</Link></Button></section>}
   </div>;
 }
