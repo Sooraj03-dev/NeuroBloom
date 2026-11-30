@@ -70,6 +70,9 @@
 .session-status {position:fixed;bottom:21px;left:50%;transform:translateX(-50%);z-index:24;pointer-events:none;max-width:calc(100vw - 22px)}
 .session-status>span {display:flex;align-items:center;gap:8px;padding:10px 16px;background:#fff9f9;color:#774057;border:1px solid #e6cbd7;box-shadow:0 6px 25px #64455519;border-radius:99px;font-size:.86rem;font-weight:650;white-space:nowrap;animation:toast-show 3.9s both}
 @keyframes toast-show {0%{opacity:0;translate:0 5px}8%,90%{opacity:1;translate:0 0}100%{opacity:0}}
+@media(max-width:960px) {
+  .session-status {bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
 @media(max-width:760px) {
   .stat-card {padding:11px;gap:6px}
   .stat-card strong {font-size:1.62rem}

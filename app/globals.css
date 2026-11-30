@@ -73,7 +73,7 @@ kbd {font:600 .69rem/1 var(--body-font);border:1px solid #eee5eb;padding:4px 5px
 .avatar-small {width:26px;height:26px;font-size:.66rem}
 .avatar-large {width:52px;height:52px;font-size:1rem}
 .avatar-empty {background:#fffaff;color:#876599;border:1px dashed #cbb5d5}
-.mobile-menu {display:none}
+.mobile-menu,.sakura-mobile-nav {display:none}
 .main-content {min-width:0;width:100%;max-width:1510px;margin-inline:auto;padding:27px 30px 45px}
 .dashboard,.section-stack {display:grid;gap:21px;min-width:0}
 .welcome-hero {min-height:244px;border:1px solid #f4dfe6;border-radius:18px;background:#f9d5df;display:flex;align-items:center;overflow:hidden;box-shadow:var(--shadow)}
@@ -319,13 +319,14 @@ input[type=checkbox] {accent-color:#a8496b;width:17px;height:17px;flex:none;marg
 @media(max-width:960px) {
   .workspace {grid-template-columns:1fr}
   .sidebar {display:none}
-  .mobile-menu {display:grid;margin-left:-6px}
+  .sakura-mobile-nav {display:block}
+  .sakura-nav-dock {bottom:calc(20px + env(safe-area-inset-bottom,0px))}
   .topbar {height:62px}
-  .main-content {padding-top:21px}
+  .main-content {padding-top:21px;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:710px) {
   .topbar {padding-inline:14px;gap:4px}
-  .main-content {padding:15px 13px 35px}
+  .main-content {padding:15px 13px calc(108px + env(safe-area-inset-bottom,0px))}
   .dashboard,.section-stack {gap:15px}
   .header-tools {gap:7px}
   .breadcrumb {gap:5px}

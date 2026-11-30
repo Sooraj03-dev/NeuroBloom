@@ -1,10 +1,10 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
-import { Dialog, Popover } from 'radix-ui';
+import { useEffect, type ReactNode } from 'react';
+import { Popover } from 'radix-ui';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Bell, ChevronDown, Flame, Menu, X, LogOut, UserRound, Settings } from 'kubai-icons-react/line';
+import { Bell, ChevronDown, Flame, LogOut, UserRound, Settings } from 'kubai-icons-react/line';
 import type { Catalog } from '@/lib/catalog';
 import type { Snapshot } from '@/lib/learning';
 import { growthLabel, learningStats } from '@/lib/learning';
@@ -14,10 +14,10 @@ import { navGroups, pageLink } from './navigation';
 import { Avatar, Blossom } from './brand';
 import { CommandPalette } from './command-palette';
 import { GrowthIcon } from './garden-motion';
+import { SakuraNavigation } from './sakura-navigation';
 import { Progress } from './ui/primitives';
 
 export function Shell({section,catalog,snapshot,preview,children}:{section:string;catalog:Catalog;snapshot:Snapshot;preview:boolean;children:ReactNode}) {
-  const [mobile,setMobile]=useState(false);
   const router=useRouter();
   const learner=snapshot.profile.id;
   useEffect(()=>{
@@ -30,7 +30,7 @@ export function Shell({section,catalog,snapshot,preview,children}:{section:strin
   const items=navGroups.flatMap(group=>group.items);
   const selected=items.find(item=>item.slug===section);
   const nav=<>
-    <Link className="brand" href={pageLink('dashboard',preview)} onClick={()=>setMobile(false)}>
+    <Link className="brand" href={pageLink('dashboard',preview)}>
       <span className="brand-icon"><Blossom size={24}/></span>
       <span><strong>NeuroBloom</strong><small>Learn together. Grow forever.</small></span>
     </Link>
@@ -38,10 +38,10 @@ export function Shell({section,catalog,snapshot,preview,children}:{section:strin
       {navGroups.map(group=><div className="nav-group" key={group.label}>
         <p>{group.label}</p>
         {group.items.map(({slug,label,icon:Icon})=><Link key={slug} className={'nav-link '+(section===slug?'selected':'')}
-          href={pageLink(slug,preview)} aria-current={section===slug?'page':undefined} onClick={()=>setMobile(false)}><Icon size={17}/><span>{label}</span></Link>)}
+          href={pageLink(slug,preview)} aria-current={section===slug?'page':undefined}><Icon size={17}/><span>{label}</span></Link>)}
       </div>)}
     </nav>
-    <Link href={pageLink('roadmap',preview)} className="side-progress" onClick={()=>setMobile(false)}>
+    <Link href={pageLink('roadmap',preview)} className="side-progress">
       <span className="side-progress-title"><GrowthIcon value={stats.growth}/> My learning progress <strong>{growthLabel(stats.growth)}</strong></span>
       <Progress label="Overall learning growth" value={stats.growth}/>
     </Link>
@@ -51,14 +51,6 @@ export function Shell({section,catalog,snapshot,preview,children}:{section:strin
     <div className="workspace-body">
       <header className="topbar">
         <div className="breadcrumb">
-          <Dialog.Root open={mobile} onOpenChange={setMobile}>
-            <Dialog.Trigger aria-label="Open navigation" className="icon-button mobile-menu"><Menu size={21}/></Dialog.Trigger>
-            <Dialog.Portal><Dialog.Overlay className="overlay"/><Dialog.Content className="mobile-drawer">
-              <Dialog.Title className="sr-only">Workspace navigation</Dialog.Title>
-              <Dialog.Description className="sr-only">Navigate NeuroBloom</Dialog.Description>
-              <Dialog.Close aria-label="Close navigation" className="icon-button drawer-close"><X size={19}/></Dialog.Close>{nav}
-            </Dialog.Content></Dialog.Portal>
-          </Dialog.Root>
           <span className="breadcrumb-root">Workspace</span><span className="slash">/</span><span>{selected?.label??'Dashboard'}</span>
         </div>
         <div className="header-tools">
@@ -88,5 +80,6 @@ export function Shell({section,catalog,snapshot,preview,children}:{section:strin
       </header>
       <main id="main-content" className="main-content">{children}</main>
     </div>
+    <SakuraNavigation section={section} preview={preview}/>
   </div>;
 }
