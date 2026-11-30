@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { Blossom } from '@/components/brand';
 import { AuthForm } from '@/components/auth-form';
+import { AuthHashHandler } from '@/components/auth-hash-handler';
 import { Button } from '@/components/ui/primitives';
 import { configured, safeNext } from '@/lib/config';
 import { identity } from '@/lib/supabase/server';
@@ -23,7 +24,7 @@ export default async function Account({params,searchParams}:{params:Promise<{mod
   const info=copy[mode as keyof typeof copy];
   return <main id="main-content" className="auth-layout">
     <div className="auth-content"><Link className="brand" href="/welcome"><span className="brand-icon"><Blossom/></span><span><strong>NeuroBloom</strong><small>Learn together. Grow forever.</small></span></Link>
-      <section className="auth-card"><h1>{info.title}</h1><p>{info.description}</p>
+      <section className="auth-card"><AuthHashHandler next={next}/><h1>{info.title}</h1><p>{info.description}</p>
         {!configured&&<p className="form-error">Account access needs a connected Supabase project.</p>}
         {message==='link'&&<p className="form-error">This email link is invalid or has expired. Sign in with a one-time code or try again.</p>}
         {mode==='reset-password'&&!session?<>

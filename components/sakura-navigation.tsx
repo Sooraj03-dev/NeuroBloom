@@ -4,7 +4,23 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion';
-import { BookOpen, Home, TrendingUp, UserRound, Users, type LucideIcon } from 'lucide-react';
+import {
+  Award,
+  BookOpen,
+  CalendarDays,
+  ChevronUp,
+  FolderKanban,
+  Home,
+  LayoutGrid,
+  Map,
+  NotebookPen,
+  RotateCcw,
+  Settings,
+  TrendingUp,
+  UserRound,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
 import { pageLink } from './navigation';
 
 export type SakuraNavItem = {
@@ -61,9 +77,11 @@ export function SakuraNavigation({
   items?: SakuraNavItem[];
 }) {
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const reducedMotion = useReducedMotion();
   const pathname = usePathname();
   const menuId = useId();
+  const moreMenuId = useId();
   const svgUid = menuId.replace(/[^a-zA-Z0-9_-]/g, '');
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -106,12 +124,71 @@ export function SakuraNavigation({
     },
   ];
 
+  const extraItems: SakuraNavItem[] = [
+    {
+      id: 'roadmap',
+      label: 'Roadmap',
+      href: pageLink('roadmap', preview),
+      icon: Map,
+      active: section === 'roadmap',
+    },
+    {
+      id: 'planner',
+      label: 'Planner',
+      href: pageLink('planner', preview),
+      icon: CalendarDays,
+      active: section === 'planner',
+    },
+    {
+      id: 'revision',
+      label: 'Revision',
+      href: pageLink('revision', preview),
+      icon: RotateCcw,
+      active: section === 'revision',
+    },
+    {
+      id: 'projects',
+      label: 'Projects',
+      href: pageLink('projects', preview),
+      icon: FolderKanban,
+      active: section === 'projects',
+    },
+    {
+      id: 'achievements',
+      label: 'Badges',
+      href: pageLink('achievements', preview),
+      icon: Award,
+      active: section === 'achievements',
+    },
+    {
+      id: 'notes',
+      label: 'Notes',
+      href: pageLink('notes', preview),
+      icon: NotebookPen,
+      active: section === 'notes',
+    },
+    {
+      id: 'settings',
+      label: 'Settings',
+      href: pageLink('settings', preview),
+      icon: Settings,
+      active: section === 'settings',
+    },
+  ];
+  const hasActiveExtra = extraItems.some((item) => item.active && item.id !== 'settings');
+
   // Close drawer automatically on route transitions
   useEffect(() => {
     setOpen(false);
+    setMoreOpen(false);
   }, [pathname]);
 
-  // Lock background scroll and handle Escape, outside pointer taps, and desktop resize
+  // Reset expandable extra tray whenever the main bloom closes
+  useEffect(() => {
+    if (!open) setMoreOpen(false);
+  }, [open]);
+
+  // Lock background scroll and handle Escape, outside pointer taps, and tablet/desktop resize
   useEffect(() => {
     if (!open) return;
 
@@ -121,6 +198,10 @@ export function SakuraNavigation({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
+        if (moreOpen) {
+          setMoreOpen(false);
+          return;
+        }
         setOpen(false);
         triggerRef.current?.focus();
       }
@@ -132,7 +213,7 @@ export function SakuraNavigation({
       }
     };
 
-    const media = window.matchMedia('(min-width: 961px)');
+    const media = window.matchMedia('(min-width: 769px)');
     const onMediaChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -147,7 +228,7 @@ export function SakuraNavigation({
       document.removeEventListener('pointerdown', onPointerDown);
       media.removeEventListener('change', onMediaChange);
     };
-  }, [open]);
+  }, [open, moreOpen]);
 
   const bloomSpring = reducedMotion
     ? { duration: 0.14 }
@@ -313,6 +394,72 @@ export function SakuraNavigation({
                   </motion.div>
                 );
               })}
+
+              {/* Expandable Sakura tray for additional sections */}
+              <div className="pointer-events-auto absolute left-0 bottom-[154px] -translate-x-1/2 flex flex-col items-center">
+                <AnimatePresence>
+                  {moreOpen && (
+                    <motion.div
+                      id={moreMenuId}
+                      initial={{ opacity: 0, y: 10, scale: 0.94 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.95 }}
+                      transition={{ duration: reducedMotion ? 0.12 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      className="mb-2.5 max-h-[min(250px,42dvh)] w-[min(326px,calc(100vw-24px))] overflow-y-auto rounded-2xl border border-[#f2d2df] bg-[#fff9fb]/95 p-3 shadow-[0_14px_34px_rgba(110,65,85,0.16)] backdrop-blur-lg"
+                    >
+                      <p className="mb-2 px-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#7D6874]">
+                        More sections
+                      </p>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {extraItems.map((extra) => {
+                          const ExtraIcon = extra.icon;
+                          return (
+                            <Link
+                              key={extra.id}
+                              href={extra.href}
+                              onClick={() => {
+                                setMoreOpen(false);
+                                setOpen(false);
+                              }}
+                              aria-current={extra.active ? 'page' : undefined}
+                              className={
+                                'flex min-h-[42px] items-center gap-2 rounded-xl border px-2.5 py-2 text-[12px] font-semibold transition-colors ' +
+                                (extra.active
+                                  ? 'border-[#d894b0] bg-[#fcecf2] text-[#A83D61]'
+                                  : 'border-white/90 bg-white/80 text-[#493641] hover:border-[#e9a7be] hover:bg-[#fff3f7] hover:text-[#A83D61]')
+                              }
+                            >
+                              <ExtraIcon size={15} strokeWidth={1.8} aria-hidden="true" />
+                              <span className="truncate">{extra.label}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                <button
+                  type="button"
+                  onClick={() => setMoreOpen((prev) => !prev)}
+                  aria-expanded={moreOpen}
+                  aria-controls={moreMenuId}
+                  className={
+                    'inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold shadow-[0_6px_18px_rgba(110,65,85,0.14)] backdrop-blur-md transition-colors ' +
+                    (moreOpen || hasActiveExtra
+                      ? 'border-[#d894b0] bg-[#fcecf2]/95 text-[#A83D61]'
+                      : 'border-[#efd9e3] bg-[#fff9fb]/95 text-[#493641] hover:border-[#dfb5c8] hover:text-[#A83D61]')
+                  }
+                >
+                  <LayoutGrid size={13} aria-hidden="true" />
+                  <span>{moreOpen ? 'Hide menu' : 'More sections'}</span>
+                  <ChevronUp
+                    size={13}
+                    aria-hidden="true"
+                    className={'transition-transform duration-200 ' + (moreOpen ? 'rotate-180' : '')}
+                  />
+                </button>
+              </div>
             </motion.nav>
           )}
         </AnimatePresence>

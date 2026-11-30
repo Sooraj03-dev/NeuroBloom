@@ -4,6 +4,9 @@ const config: NextConfig = {
   agentRules: false,
   devIndicators: false,
   poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: ['kubai-icons-react', 'kubai-icons-react/line', 'radix-ui'],
+  },
   async headers() {
     return [{ source: '/:path*', headers: [
       { key: 'X-Content-Type-Options', value: 'nosniff' },

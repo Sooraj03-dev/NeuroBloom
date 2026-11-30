@@ -12,10 +12,10 @@ import { signOut } from '@/lib/actions';
 import { subscribeToLearningSignal } from '@/lib/supabase/learning-signal';
 import { navGroups, pageLink } from './navigation';
 import { Avatar, Blossom } from './brand';
+import { useBrowserState } from './browser-state';
 import { CommandPalette } from './command-palette';
-import { GrowthIcon } from './garden-motion';
+import { SakuraBranchSidebar } from './sakura-branch-nav';
 import { SakuraNavigation } from './sakura-navigation';
-import { Progress } from './ui/primitives';
 
 export function Shell({section,catalog,snapshot,preview,children}:{section:string;catalog:Catalog;snapshot:Snapshot;preview:boolean;children:ReactNode}) {
   const router=useRouter();
@@ -26,28 +26,26 @@ export function Shell({section,catalog,snapshot,preview,children}:{section:strin
       if(signal==='changed')router.refresh();
     });
   },[learner,preview,router]);
+  const [collapsed,setCollapsed]=useBrowserState('sidebar-collapsed',false);
   const stats=learningStats(catalog,snapshot);
   const items=navGroups.flatMap(group=>group.items);
   const selected=items.find(item=>item.slug===section);
-  const nav=<>
-    <Link className="brand" href={pageLink('dashboard',preview)}>
-      <span className="brand-icon"><Blossom size={24}/></span>
-      <span><strong>NeuroBloom</strong><small>Learn together. Grow forever.</small></span>
-    </Link>
-    <nav className="side-nav" aria-label="Workspace">
-      {navGroups.map(group=><div className="nav-group" key={group.label}>
-        <p>{group.label}</p>
-        {group.items.map(({slug,label,icon:Icon})=><Link key={slug} className={'nav-link '+(section===slug?'selected':'')}
-          href={pageLink(slug,preview)} aria-current={section===slug?'page':undefined}><Icon size={17}/><span>{label}</span></Link>)}
-      </div>)}
-    </nav>
-    <Link href={pageLink('roadmap',preview)} className="side-progress">
-      <span className="side-progress-title"><GrowthIcon value={stats.growth}/> My learning progress <strong>{growthLabel(stats.growth)}</strong></span>
-      <Progress label="Overall learning growth" value={stats.growth}/>
-    </Link>
-  </>;
-  return <div className="workspace">
-    <aside className="sidebar">{nav}</aside>
+  return <div className={'workspace'+(collapsed?' sidebar-collapsed':'')}>
+    <div className="ambient-canvas" aria-hidden="true">
+      <div className="ambient-orb ambient-orb-pink"/>
+      <div className="ambient-orb ambient-orb-lavender"/>
+      <div className="ambient-orb ambient-orb-sage"/>
+      <svg className="ambient-petal" style={{top:'14%',right:'7%'}} width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21C6 16.5 4.2 8.8 8.2 4.3C9.7 2.6 11.1 3.7 12 5.4C12.9 3.7 14.3 2.6 15.8 4.3C19.8 8.8 18 16.5 12 21Z"/>
+      </svg>
+      <svg className="ambient-petal" style={{bottom:'18%',right:'19%',animationDelay:'-5s'}} width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21C6 16.5 4.2 8.8 8.2 4.3C9.7 2.6 11.1 3.7 12 5.4C12.9 3.7 14.3 2.6 15.8 4.3C19.8 8.8 18 16.5 12 21Z"/>
+      </svg>
+      <svg className="ambient-petal" style={{top:'52%',left:'22%',animationDelay:'-9s'}} width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21C6 16.5 4.2 8.8 8.2 4.3C9.7 2.6 11.1 3.7 12 5.4C12.9 3.7 14.3 2.6 15.8 4.3C19.8 8.8 18 16.5 12 21Z"/>
+      </svg>
+    </div>
+    <SakuraBranchSidebar section={section} catalog={catalog} snapshot={snapshot} preview={preview} collapsed={collapsed} onToggleCollapse={()=>setCollapsed(c=>!c)}/>
     <div className="workspace-body">
       <header className="topbar">
         <div className="breadcrumb">

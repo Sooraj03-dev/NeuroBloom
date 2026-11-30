@@ -1,11 +1,29 @@
 'use server';
 
 import { randomBytes, randomUUID } from 'node:crypto';
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { configured, safeNext, siteUrl } from '@/lib/config';
 import { identity, serverClient } from '@/lib/supabase/server';
 import { careerTasks, dateKey, weekPlan, weekStart } from '@/lib/learning';
+
+async function activeOrigin() {
+  const h = await headers();
+  const origin = h.get('origin');
+  if (origin) {
+    try {
+      const parsed = new URL(origin);
+      const siteHost = new URL(siteUrl).host;
+      const isLocal = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(parsed.host);
+      const isVercelPreview = parsed.protocol === 'https:' && /^[a-z0-9-]+\.vercel\.app$/i.test(parsed.hostname);
+      if (parsed.host === siteHost || isLocal || isVercelPreview) {
+        return parsed.origin;
+      }
+    } catch { /* Fall back to configured canonical siteUrl. */ }
+  }
+  return siteUrl;
+}
 
 export type Feedback = { error?:string; success?:string; invite?:string; expires?:string; step?:'request'|'verify'; email?:string };
 const text = (form:FormData,key:string,max=2000) => String(form.get(key)??'').trim().slice(0,max);
@@ -31,7 +49,8 @@ export async function authenticate(mode:string,_prev:Feedback,form:FormData):Pro
       redirect(checked(form,'setPassword')?'/reset-password':next);
     }
     if (!email.includes('@')) return {error:'Enter a valid email address.',step:'request',email};
-    const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:siteUrl+'/auth/callback?next='+encodeURIComponent(next)}});
+    const origin=await activeOrigin();
+    const {error}=await db.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:origin+'/auth/callback?next='+encodeURIComponent(next)}});
     if (error) {
       if (error.code==='otp_disabled'||/signups not allowed/i.test(error.message)) {
         return {error:'No confirmed account was found for that email address.',step:'request',email};
@@ -39,9 +58,9 @@ export async function authenticate(mode:string,_prev:Feedback,form:FormData):Pro
       if (error.status===429||error.code==='over_email_send_rate_limit'||/rate limit|once every|security purposes/i.test(error.message)) {
         return {error:'Please wait a minute before requesting another code.',step:'request',email};
       }
-      return {error:error.message||'We could not send a sign-in code. Check the address and try again.',step:'request',email};
+      return {error:error.message||'We could not send a sign-in email. Check the address and try again.',step:'request',email};
     }
-    return {success:'We sent a sign-in code to '+email+'. Enter the code from your email below.',step:'verify',email};
+    return {success:'Email sent to '+email+'. Enter the 6-digit code below, or click the sign-in link in the email.',step:'verify',email};
   }
   if (mode==='reset-password') {
     if (!await identity()) return {error:'Sign in with a one-time code first to choose a new password.'};
@@ -54,8 +73,9 @@ export async function authenticate(mode:string,_prev:Feedback,form:FormData):Pro
   if (mode==='sign-up') {
     const display_name=text(form,'name',80);
     if (!display_name) return {error:'Enter your display name.'};
+    const origin=await activeOrigin();
     const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name},
-      emailRedirectTo:siteUrl+'/auth/callback?next='+encodeURIComponent(next)}});
+      emailRedirectTo:origin+'/auth/callback?next='+encodeURIComponent(next)}});
     if (error) return {error:error.message};
     if (data.session) redirect(next);
     return {success:'Check your inbox for a link to confirm your email.'};

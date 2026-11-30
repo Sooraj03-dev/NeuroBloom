@@ -1,7 +1,7 @@
 import { LayoutDashboard, Map, BookOpen, CalendarDays, RotateCcw, FolderKanban, UsersRound, ChartCombined, Award, NotebookPen, Settings, Code, Sigma, GitFork, Network, Sparkles, MessageSquareText } from 'kubai-icons-react/line';
 
 export const navGroups = [
-  {label:'WORKSPACE',items:[
+  {label:'YOUR SPACE',items:[
     {slug:'dashboard',label:'Dashboard',icon:LayoutDashboard},
     {slug:'roadmap',label:'My Learning Roadmap',icon:Map},
     {slug:'courses',label:'Coursera Courses',icon:BookOpen},
@@ -9,7 +9,7 @@ export const navGroups = [
     {slug:'revision',label:'Revision Centre',icon:RotateCcw},
     {slug:'projects',label:'Project Portfolio',icon:FolderKanban},
   ]},
-  {label:'GROWTH',items:[
+  {label:'GROW TOGETHER',items:[
     {slug:'study-together',label:'Study Together',icon:UsersRound},
     {slug:'analytics',label:'Analytics',icon:ChartCombined},
     {slug:'achievements',label:'Achievements',icon:Award},

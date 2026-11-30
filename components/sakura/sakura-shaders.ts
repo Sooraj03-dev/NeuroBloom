@@ -468,7 +468,7 @@ export function createGroundMaterial(
     color: new Color('#ffffff'),
   });
 
-  mat.customProgramCacheKey = () => 'sakura-zen-ground-v4';
+  mat.customProgramCacheKey = () => 'sakura-zen-ground-v5';
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uMossMap = { value: mossTextures.map };
     shader.uniforms.uGroundTint = uniforms.uGroundTint;
@@ -526,7 +526,7 @@ export function createGroundMaterial(
           float dRocks = length(p - vec2(-1.05, 0.14));
           float dLantern = length(p - vec2(1.48, 0.58));
 
-          float flow = p.z + 0.14 * sin(p.x * 0.75 + 0.4) + 0.05 * cos(p.x * 1.4);
+          float flow = p.y + 0.14 * sin(p.x * 0.75 + 0.4) + 0.05 * cos(p.x * 1.4);
           float waveLinear = sin(flow * 36.0);
 
           float ringTree = sin((dTree - 0.85) * 36.0);

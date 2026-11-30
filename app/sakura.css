@@ -1,19 +1,49 @@
 .welcome-hero {
-  position:relative;isolation:isolate;min-height:240px;height:240px;background:
-    radial-gradient(ellipse at 77% 86%,#eac7cd80,transparent 43%),
-    linear-gradient(109deg,#fdf8f9 1%,#fbe8ee 50%,#f9d5df 100%);
+  position:relative;isolation:isolate;min-height:326px;height:100%;
+  background:
+    radial-gradient(ellipse at 74% 82%,rgba(233,167,190,.36),transparent 48%),
+    radial-gradient(circle at 86% 24%,rgba(237,228,245,.46),transparent 42%),
+    linear-gradient(114deg,rgba(255,251,252,.86) 4%,rgba(252,232,240,.66) 52%,rgba(246,214,226,.72) 100%);
+  border:1px solid rgba(255,255,255,.86);
+  box-shadow:0 12px 36px rgba(132,68,94,.085),inset 0 1px 0 rgba(255,255,255,.94);
 }
-.welcome-hero .hero-content {max-width:56%;background:none;pointer-events:none}
-.welcome-hero .hero-actions {pointer-events:auto;width:fit-content}
-.welcome-hero .hero-content h1 {color:#2d1e24}
-.welcome-hero .button-primary,.tree-modal .button-primary {background:#9e3b5a;border-color:#9e3b5a}
-.welcome-hero .button-primary:hover,.tree-modal .button-primary:hover {background:#87314d}
+.welcome-hero .hero-content {
+  max-width:60%;
+  background:none;
+  pointer-events:none;
+  padding:28px 26px 28px 32px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+}
+.welcome-hero .hero-actions {pointer-events:auto;width:fit-content;margin-top:18px;gap:10px}
+.welcome-hero .hero-content h1 {
+  color:#34232D;
+  font-size:clamp(1.9rem,2.65vw,2.65rem);
+  line-height:1.08;
+  letter-spacing:-.042em;
+  margin-top:4px;
+}
+.hero-greeting {
+  display:inline-flex;
+  align-items:baseline;
+  gap:.24em;
+  flex-wrap:wrap;
+}
+@media(min-width:769px) {
+  .hero-greeting {flex-wrap:nowrap;white-space:nowrap}
+}
+.welcome-hero .hero-flower {font-size:.72em;margin-left:0;vertical-align:middle}
+.welcome-hero .hero-subtitle {margin-top:8px;max-width:34ch;font-size:.96rem;line-height:1.45;color:#54414D}
+.welcome-hero .button-primary,.tree-modal .button-primary {background:#A83D61;border-color:#A83D61}
+.welcome-hero .button-primary:hover,.tree-modal .button-primary:hover {background:#8E2F50}
 .garden-banner-stage,.garden-renderer,.sakura-canvas {position:absolute;inset:0}
 .garden-renderer {isolation:isolate}
 .sakura-canvas.banner canvas,.sakura-canvas.banner>div {touch-action:pan-y!important}
 .sakura-canvas.expanded canvas {touch-action:none}
 .sakura-illustration {position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
-.garden-banner-stage .sakura-illustration {left:auto;right:1.5%;top:8%;width:49%;height:90%}
+.garden-banner-stage .sakura-illustration {left:auto;right:1.5%;top:4%;width:48%;height:92%}
 .explore-tree,.garden-close {
   display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#79354f;
   border:1px solid #d4a8b88a;background:#fffbf9dc;backdrop-filter:blur(8px);box-shadow:0 3px 12px #8545600b;
@@ -100,12 +130,17 @@
 .garden-control-dock select{max-width:118px;padding:5px 22px 5px 7px;font-size:.78rem}
 .garden-reset{width:28px;height:28px;border:0;border-radius:50%;display:grid;place-items:center;color:#803852;background:#f9edf1;cursor:pointer}
 .bloom-preview button {font-size:.76rem;color:#803852;text-decoration:underline}
-@media(max-width:710px) {
-  .welcome-hero .hero-content {width:100%;max-width:none;padding:17px}
-  .welcome-hero .hero-content h1 {max-width:59%;font-size:clamp(2.05rem,6.7vw,3rem)}
-  .welcome-hero .hero-subtitle {max-width:50%;font-size:.91rem}
-  .welcome-hero .hero-date {font-size:.65rem;letter-spacing:.055em}
-  .explore-tree {top:10px;right:9px;padding:5px 8px;font-size:.74rem}
+@media(max-width:768px) {
+  .welcome-hero {min-height:270px}
+  .welcome-hero .hero-content {
+    width:100%;max-width:100%;padding:22px 20px;
+    background:linear-gradient(90deg,rgba(255,247,250,.72) 0%,rgba(255,247,250,.36) 72%,rgba(255,247,250,0) 100%);
+  }
+  .welcome-hero .hero-content h1 {font-size:clamp(1.9rem,6vw,2.45rem)}
+  .welcome-hero .hero-subtitle {max-width:29ch;font-size:.92rem}
+  .welcome-hero .hero-date {font-size:.68rem;letter-spacing:.07em}
+  .garden-banner-stage .sakura-illustration {width:56%;right:-2%;opacity:.52}
+  .explore-tree {top:10px;right:10px;padding:5px 9px;font-size:.74rem}
   .garden-course {min-width:0;flex:1}
   .garden-course label {flex:1;min-width:0}
   .garden-course select {max-width:100%;width:100%}
@@ -113,11 +148,12 @@
   .garden-footer {width:100%;gap:10px;padding:12px}
 }
 @media(max-width:475px) {
-  .welcome-hero .hero-content {align-self:flex-end;padding:14px}
-  .welcome-hero .hero-content h1 {font-size:clamp(2.05rem,7.9vw,2.5rem)}
-  .welcome-hero .hero-flower {display:none}
-  .welcome-hero .hero-subtitle {max-width:53%;line-height:1.33}
-  .welcome-hero .hero-actions {gap:6px;margin-top:17px}
+  .welcome-hero .hero-content {padding:18px 16px}
+  .welcome-hero .hero-content h1 {font-size:clamp(1.75rem,7vw,2.2rem)}
+  .welcome-hero .hero-subtitle {max-width:none;line-height:1.38}
+  .welcome-hero .hero-goal-pill {max-width:100%;font-size:.74rem;padding:5px 10px}
+  .welcome-hero .hero-actions {gap:8px;margin-top:14px;width:100%}
+  .garden-banner-stage .sakura-illustration {width:68%;right:-8%;opacity:.38}
   .explore-tree>svg:last-child {display:none}
   .garden-footer {flex-direction:column;align-items:stretch}
   .garden-control-dock{justify-content:center;border-radius:18px}

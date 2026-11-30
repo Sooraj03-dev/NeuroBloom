@@ -21,6 +21,7 @@ export function AuthForm({mode,next}:{mode:string;next:string}) {
       <label>Email address<input type="email" name="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required placeholder="you@example.com"/></label>
       {verifying&&<>
         <label>One-time code<input type="text" name="code" value={code} onChange={e=>setCode(e.target.value)} inputMode="numeric" autoComplete="one-time-code" minLength={4} maxLength={12} required placeholder="Enter 6-digit code"/></label>
+        <small className="text-[12px] leading-snug text-[#6D5E69]">Only see a sign-in link and no code? Click the link in your email directly, or add <code>{'{{ .Token }}'}</code> to Supabase → Authentication → Email Templates → Magic Link.</small>
         <label className="check-label"><input type="checkbox" name="setPassword" defaultChecked={next==='/reset-password'}/>Set a new password after signing in</label>
       </>}
       {state.error&&<p role="alert" className="form-error">{state.error}</p>}{state.success&&<p role="status" className="form-success">{state.success}</p>}
